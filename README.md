@@ -38,7 +38,6 @@ EM_PS3/
 | Table 3 (IV with geographic controls, AR sets, first-stage F, partial R2) | `03_extension.R` | `table3_extension_iv.csv`, `table3_first_stage.csv` |
 | Section 5.2: OLS with quadratic geography (−12% to −31%) | `03_extension.R` | `ols_quadratic_geography.csv` |
 | Section 5.2: leave one country out (81 regressions per method) | `03_extension.R` | `leave_one_country_out.csv` |
-| Not in the report (extra) | `01_ols_tables1_2.R` | `extra_coefplot_table2.pdf` |
 
 Each script also prints its results in the console, together with the published values for comparison.
 
