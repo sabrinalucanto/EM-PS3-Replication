@@ -111,24 +111,8 @@ print(comparison, digits = 3)
 write.csv(table1, file.path(out_dir, "table1_ols.csv"), row.names = FALSE)
 write.csv(table2, file.path(out_dir, "table2_ols.csv"), row.names = FALSE)
 
-# ---- 6. Extra figure (not in the report): coefficient plot of Table 2 --------
-# One point per trust measure, with 95% confidence interval (two-way SEs).
-table2$label <- c("Relatives", "Neighbors", "Local council",
-                  "Own ethnic group", "Other ethnic groups")
-table2$label <- factor(table2$label, levels = rev(table2$label))
-fig1 <- ggplot(table2, aes(x = coef, y = label)) +
-  geom_vline(xintercept = 0, linetype = "dashed") +
-  # horizontal error bars (geom_errorbarh is deprecated since ggplot2 4.0)
-  geom_errorbar(aes(xmin = coef - 1.96 * se_twoway,
-                    xmax = coef + 1.96 * se_twoway),
-                width = 0.2, orientation = "y") +
-  geom_point(size = 2.5) +
-  labs(x = "Effect of ln(1 + slave exports / area) on trust (OLS, 95% CI)",
-       y = "Trust in ...") +
-  theme_minimal(base_size = 12)
-ggsave(file.path(out_dir, "extra_coefplot_table2.pdf"), fig1, width = 7, height = 4)
 
-# ---- 7. Figure 1 of the report: binned scatter after partialling out controls
+# ---- 6. Figure 1 of the report: binned scatter after partialling out controls
 # Frisch-Waugh-Lovell (same idea as PS2): regress both trust and slave exports on
 # all controls, keep the residuals, and plot residual trust against residual
 # exports. The slope of this cloud is exactly the OLS coefficient (-0.159).
